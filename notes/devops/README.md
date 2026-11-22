@@ -1,0 +1,12 @@
+# DevOps notes
+
+Short daily notes on this repo's pipeline: recent commits, CI status, and follow-ups.
+
+- Daily notes: `YYYY-MM-DD.md` (start from [TEMPLATE.md](TEMPLATE.md)). No note is written on days with no changes.
+- [backlog.md](backlog.md): open follow-ups.
+- [runbook.md](runbook.md): how deploys work and how to roll back.
+
+## Index
+- [2026-11-22](2026-11-22.md)
+- [2026-11-20](2026-11-20.md)
+- [2026-11-19](2026-11-19.md)
