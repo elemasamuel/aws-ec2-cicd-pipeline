@@ -13,4 +13,7 @@ COPY app/server*.js /usr/app/
 
 EXPOSE 3000
 
+# Run as the unprivileged user that ships with the node image
+USER node
+
 CMD ["node", "server.js"]
