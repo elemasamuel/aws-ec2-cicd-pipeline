@@ -1,6 +1,6 @@
 services:
     nodejs-app:
-      image: elemasamuel/sam-repo:nodejs-cicd-jenkins-pipeline-project-${IMAGE_TAG}
+      image: elemasamuel/sam-repo:nodejs-cicd-jenkins-pipeline-project-${IMAGE_TAG:?IMAGE_TAG must be set to the image version}
       restart: unless-stopped
       ports:
         - 3000:3000
