@@ -2,10 +2,10 @@ FROM node:18-alpine
 
 WORKDIR /usr/app
 
-# Copy dependency manifests first so the npm install layer is cached
+# Copy dependency manifests first so the npm ci layer is cached
 # and only re-runs when dependencies change
-COPY app/package.json /usr/app/
-RUN npm install
+COPY app/package.json app/package-lock.json /usr/app/
+RUN npm ci
 
 COPY app/images/* /usr/app/images/
 COPY app/index.html /usr/app/
