@@ -172,13 +172,20 @@ docker-compose --version
 I added a `docker-compose.yaml` file so starting the container would be a single command, and to leave room for adding more services like a database later.
 
 ```yaml
-version: '3.9'
 services:
     nodejs-app:
-      image: elemasamuel/sam-repo:nodejs-cicd-jenkins-pipeline-project-${IMAGE_TAG}
+      image: elemasamuel/sam-repo:nodejs-cicd-jenkins-pipeline-project-${IMAGE_TAG:?IMAGE_TAG must be set to the image version}
+      restart: unless-stopped
       ports:
         - 3000:3000
+      healthcheck:
+        test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+        interval: 30s
+        timeout: 5s
+        retries: 3
 ```
+
+`IMAGE_TAG` is required: Jenkins sets it on every deploy, and a manual `docker-compose up` without it fails with a clear error instead of pulling a broken tag. The top-level `version:` key is obsolete in Compose v2 and has been dropped. The app's Docker image and CI both run on Node 22 LTS.
 
 ---
 
@@ -256,7 +263,7 @@ My pipeline also runs shell commands against `git`, `node`, and `npm` directly o
 ```sh
 sudo yum install -y git
 
-curl -fsSL https://rpm.nodesource.com/setup_18.x | sudo bash -
+curl -fsSL https://rpm.nodesource.com/setup_22.x | sudo bash -
 sudo yum install -y nodejs
 
 sudo usermod -aG docker jenkins
