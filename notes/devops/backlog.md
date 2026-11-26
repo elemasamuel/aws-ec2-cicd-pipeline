@@ -15,7 +15,8 @@ Follow-ups collected from the daily notes. Tick items off here when they land.
 - [x] Drop the obsolete `version:` key from `docker-compose.yaml`.
 
 ## Docs
-- [ ] Update the README walkthrough for Node 22 and the new compose file (no `version:`, required `IMAGE_TAG`).
+- [x] Update the README walkthrough for Node 22 and the new compose file (no `version:`, required `IMAGE_TAG`).
+- [ ] Refresh the README's Step 8/10 Jenkinsfile snippets once the Jenkinsfile deploy items land (they still show `StrictHostKeyChecking=no` and the hardcoded host).
 
 ## Process
 - [ ] Decide whether Jenkins or GitHub Actions is the source of truth for tests.
