@@ -7,6 +7,7 @@ Short daily notes on this repo's pipeline: recent commits, CI status, and follow
 - [runbook.md](runbook.md): how deploys work and how to roll back.
 
 ## Index
+- [2026-12-11](2026-12-11.md)
 - [2026-12-10](2026-12-10.md)
 - [2026-12-09](2026-12-09.md)
 - [2026-12-08](2026-12-08.md)
